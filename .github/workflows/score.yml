@@ -1,0 +1,85 @@
+name: AoC26 daily leaderboard
+
+on:
+  schedule:
+    - cron: '15 23 1-12 12 *'
+      timezone: 'America/Los_Angeles'
+  workflow_dispatch:
+    inputs:
+      day:
+        description: 'December day to rescore (1-25); blank = current/last finished day'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aoc26-leaderboard
+  cancel-in-progress: false
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    permissions:
+      contents: read
+    outputs:
+      day: ${{ steps.select.outputs.day }}
+    steps:
+      - name: Checkout full git history (without credentials)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Select day and enforce deadline
+        id: select
+        env:
+          REQUESTED_DAY: ${{ inputs.day }}
+        run: |
+          DAY="$(python3 tools/bench.py --select-day "$REQUESTED_DAY")"
+          echo "day=$DAY" >> "$GITHUB_OUTPUT"
+          echo "Scoring day $DAY"
+      - name: Run each top-level source file in an isolated Docker container
+        env:
+          DAY: ${{ steps.select.outputs.day }}
+        run: |
+          python3 tools/bench.py --day "$DAY" --output /tmp/aoc26-benchmark.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aoc26-benchmark
+          path: /tmp/aoc26-benchmark.json
+          retention-days: 30
+
+  publish:
+    needs: benchmark
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout trusted default branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: aoc26-benchmark
+          path: /tmp/aoc26-results
+      - name: Verify against private answer key and build leaderboards
+        env:
+          AOC_EXPECTED: ${{ secrets.AOC_EXPECTED }}
+        run: |
+          python3 tools/publish.py --input /tmp/aoc26-results/aoc26-benchmark.json
+      - name: Commit updated leaderboard
+        env:
+          DAY: ${{ needs.benchmark.outputs.day }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md leaderboards/
+          if ! git diff --cached --quiet; then
+            git commit -m "Score AoC26 day ${DAY}"
+            git push
+          fi
+
