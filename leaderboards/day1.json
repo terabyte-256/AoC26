@@ -3,30 +3,17 @@
   "year": 2026,
   "players": [
     {
-      "owner": "TeamOmegaShin",
-      "file": "day1/koreanricemonkey_day1.cpp",
-      "p1": true,
-      "p2": true,
-      "base": 25,
-      "theoretical": 8,
-      "complexity": "one loop (review recommended)",
-      "runtime_ms": 2.4315,
-      "runtime_points": 6.24,
-      "points": 39.24,
-      "rank": 1
-    },
-    {
       "owner": "terabyte-256",
       "file": "day1/rawDogWithViBtw.zig",
       "p1": true,
       "p2": true,
       "base": 25,
-      "theoretical": 4,
-      "complexity": "multiple loops (review recommended)",
-      "runtime_ms": 1.5166,
+      "theoretical": 10,
+      "complexity": "O(n) expected",
+      "runtime_ms": 1.0437,
       "runtime_points": 10.0,
-      "points": 39.0,
-      "rank": 2
+      "points": 45.0,
+      "rank": 1
     },
     {
       "owner": "KimiGets0FPS",
@@ -34,11 +21,24 @@
       "p1": true,
       "p2": true,
       "base": 25,
-      "theoretical": 4,
-      "complexity": "multiple loops (review recommended)",
-      "runtime_ms": 2.6108,
-      "runtime_points": 5.81,
-      "points": 34.81,
+      "theoretical": 9,
+      "complexity": "O(n + M)",
+      "runtime_ms": 1.7409,
+      "runtime_points": 6.0,
+      "points": 40.0,
+      "rank": 2
+    },
+    {
+      "owner": "TeamOmegaShin",
+      "file": "day1/koreanricemonkey_day1.cpp",
+      "p1": true,
+      "p2": true,
+      "base": 25,
+      "theoretical": 7,
+      "complexity": "O(n + k log k) expected",
+      "runtime_ms": 1.495,
+      "runtime_points": 6.98,
+      "points": 38.98,
       "rank": 3
     },
     {
@@ -47,11 +47,11 @@
       "p1": true,
       "p2": true,
       "base": 25,
-      "theoretical": 4,
-      "complexity": "multiple loops (review recommended)",
-      "runtime_ms": 425.017,
+      "theoretical": 10,
+      "complexity": "O(n) expected",
+      "runtime_ms": 287.5318,
       "runtime_points": 0.04,
-      "points": 29.04,
+      "points": 35.04,
       "rank": 4
     }
   ],
