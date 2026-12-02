@@ -14,6 +14,7 @@ module AuxiliaryFunctions
 end
 
 module Main
+    import AuxiliaryFunctions
 
     filepath::String = joinpath(@__DIR__, "numbers.txt")
     numbers::Vector{BigInt} = parse.(BigInt, eachline(filepath))
