@@ -40,9 +40,9 @@ function main()
 
         for i in 1:length(numbers)
             fq = look(i)
-            if fq > look(num_3)
+            if fq > look(num_3) && fq != look(num_2) && fq != look(num_1)
                 num_3 = i
-                if fq > look(num_2)
+                if fq > look(num_2) && fq != look(num_1)
                     num_3, num_2 = num_2, i
                     if fq > look(num_1)
                         num_2, num_1 = num_1, i
