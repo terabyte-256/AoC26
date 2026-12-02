@@ -12,7 +12,7 @@ public class Jacob {
 
         ArrayList<Integer> ids = new ArrayList<>();
 
-        for (String line : Files.readAllLines(Path.of("day1/jacobnumbers.txt"))) {
+        for (String line : Files.readAllLines(Path.of("day1/numbers.txt"))) {
             ids.add(Integer.parseInt(line));
         }
 
