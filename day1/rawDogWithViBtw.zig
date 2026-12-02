@@ -24,58 +24,94 @@ pub fn main(init: std.process.Init) !void {
         try list.append(gpa, n);
     }
 
-    // count each id
-    // make lists
-    // 1 for keeping track of uids -> make object? object has counter.. reference object counter
-
-    const UID = struct {
-        num: u32,
-        count: i32 = 0,
-
-        const Self = @This();
-
-        fn bigger(_: void, a: Self, b: Self) bool {
-            return a.count > b.count;
-        }
-    };
-
-    var uniqueNumbers: std.ArrayList(UID) = .empty;
-    defer uniqueNumbers.deinit(gpa);
+    var counts = std.AutoHashMap(u32, u32).init(gpa);
+    defer counts.deinit();
 
     for (list.items) |n| {
-        var found: bool = false;
-        for (uniqueNumbers.items) |*un| {
-            if (n == un.num) {
-                un.count += 1;
-                found = true;
-                break;
-             }
-        }
-        if (!found) {
-            const new_num = UID{
-                .num = n,
-                .count = 1,
-            };
-            try uniqueNumbers.append(gpa, new_num);
+        const check = try counts.getOrPut(n);
+        if (check.found_existing) {
+            check.value_ptr.* += 1;
+        } else {
+            check.value_ptr.* = 1;
         }
     }
 
+    var firstThree = [_]u32{0, 0, 0};
+    var it_b = counts.iterator();
+    var x: u32 = 0;
+    while (it_b.next()) |entry| {
+        if (entry.value_ptr.* > x) {
+            firstThree[0] = entry.key_ptr.*;
+            x = entry.value_ptr.*;
+        }
+    }
+    
+    x = 0;
+    it_b = counts.iterator();
 
-    std.mem.sort(UID, uniqueNumbers.items, {}, UID.bigger);
+    while (it_b.next()) |entry| {
+        if (entry.value_ptr.* > x and entry.key_ptr.* != firstThree[0]) {
+            firstThree[1] = entry.key_ptr.*;
+            x = entry.value_ptr.*;
+        }
+    }
+    
+    x = 0;
+    it_b = counts.iterator();
 
+    while (it_b.next()) |entry| {
+        if (entry.value_ptr.* > x and entry.key_ptr.* != firstThree[0] and entry.key_ptr.* != firstThree[1]) {
+            firstThree[2] = entry.key_ptr.*;
+            x = entry.value_ptr.*;
+        }
+    }
+
+    
+    var lastThree = [_]u32{0, 0, 0};
+    
+    it_b = counts.iterator();
+    x = std.math.maxInt(u32);
+    
+    while (it_b.next()) |entry| {
+        if (entry.value_ptr.* < x) {
+            lastThree[2] = entry.key_ptr.*;
+            x = entry.value_ptr.*;
+        }
+    }
+    
+    x = std.math.maxInt(u32);
+    it_b = counts.iterator();
+
+ 
+    while (it_b.next()) |entry| {
+        if (entry.value_ptr.* < x and entry.key_ptr.* != lastThree[2]) {
+            lastThree[1] = entry.key_ptr.*;
+            x = entry.value_ptr.*;
+        }
+    }
+
+    x = std.math.maxInt(u32);
+    it_b = counts.iterator();
+
+ 
+    while (it_b.next()) |entry| {
+        if (entry.value_ptr.* < x and entry.key_ptr.* != lastThree[2] and entry.key_ptr.* != lastThree[1]) {
+            lastThree[0] = entry.key_ptr.*;
+            x = entry.value_ptr.*;
+        }
+    }
     var product: u128 = 1;
 
-    for (uniqueNumbers.items[0..@min(3, uniqueNumbers.items.len)]) |n| {
-        product *= @as(u128, n.num);
+    for (firstThree) |n| {
+        product *= @as(u128, n);
     }
 
     std.debug.print("{d}\n", .{product});
-
-    const len = uniqueNumbers.items.len;
+    
     product = 1;
 
-    for (uniqueNumbers.items[len-3 .. len]) |n| {
-        product *= @as(u128, n.num);
+    for (lastThree) |n| {
+        product *= @as(u128, n);
     }
 
     std.debug.print("{d}\n", .{product});
