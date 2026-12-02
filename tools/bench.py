@@ -211,7 +211,7 @@ def measure_one(image: str, scratch: Path, day_dir: Path, command: list[str], in
     stderr = cp.stderr.decode('utf-8', 'replace')
     marker = re.search(r'\nAOC26_DURATION_NS=(\d+)\s*$', stderr)
     if cp.returncode != 0 or not marker:
-        raise RuntimeError(f'exit {cp.returncode}: {stderr[-450:]}')
+        raise RuntimeError(f'exit {cp.returncode}: {stderr[:1200]}')
     program_stderr = stderr[:marker.start()]
     if len(cp.stdout) + len(program_stderr.encode('utf-8')) > 16_384:
         raise RuntimeError('combined output exceeded 16 KiB')
@@ -248,9 +248,39 @@ def run_submission(file: Path, data: bytes, aliases: list[str] | None = None) ->
                 raise ValueError(f'Unsafe input alias: {alias}')
             target = stage / relative
             target.parent.mkdir(parents=True, exist_ok=True)
+            parent = target.parent
+            while parent != stage:
+                parent.chmod(0o755)
+                parent = parent.parent
             target.write_bytes(data)
             target.chmod(0o644)
         try:
+            if aliases:
+                paths = ['numbers.txt', *aliases]
+                print(f"Checking {file.name}: {paths}", flush=True)
+
+                probe = run_docker(
+                    image, scratch, stage,
+                    [
+                        'sh', '-c',
+                        'pwd; id; for p in "$@"; do '
+                        'ls -ld "$p"; '
+                        'test -f "$p" && test -r "$p" || exit 1; '
+                        'done',
+                        'input-check', *paths
+                    ],
+                    b'', 25
+                )
+
+                print(probe.stdout.decode('utf-8', 'replace'))
+                print(probe.stderr.decode('utf-8', 'replace'))
+
+                if probe.returncode != 0:
+                    return [], 0.0, (
+                        'Input preflight failed: '
+                        + probe.stderr.decode('utf-8', 'replace')[:1200]
+                    )
+
             if build_template:
                 build = run_docker(image, scratch, stage, expand(build_template), b'', 120)
                 if build.returncode != 0:
@@ -264,7 +294,7 @@ def run_submission(file: Path, data: bytes, aliases: list[str] | None = None) ->
             # Output formatting/debug timings may vary. The publisher checks answers in every run.
             return outputs, round(statistics.median(samples), 4), None
         except (subprocess.TimeoutExpired, RuntimeError, OSError) as exc:
-            return [], 0.0, f'Execution failed: {str(exc)[-400:]}'
+            return [], 0.0, f'Execution failed: {str(exc)[:1200]}'
 
 
 def selected_files(day: int) -> tuple[list[str], dict]:
