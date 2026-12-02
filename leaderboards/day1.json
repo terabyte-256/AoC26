@@ -10,7 +10,7 @@
       "base": 25,
       "theoretical": 10,
       "complexity": "O(n) expected",
-      "runtime_ms": 1.0437,
+      "runtime_ms": 0.913,
       "runtime_points": 10.0,
       "points": 45.0,
       "rank": 1
@@ -23,9 +23,9 @@
       "base": 25,
       "theoretical": 9,
       "complexity": "O(n + M)",
-      "runtime_ms": 1.7409,
-      "runtime_points": 6.0,
-      "points": 40.0,
+      "runtime_ms": 1.6978,
+      "runtime_points": 5.38,
+      "points": 39.38,
       "rank": 2
     },
     {
@@ -36,9 +36,9 @@
       "base": 25,
       "theoretical": 7,
       "complexity": "O(n + k log k) expected",
-      "runtime_ms": 1.495,
-      "runtime_points": 6.98,
-      "points": 38.98,
+      "runtime_ms": 1.5983,
+      "runtime_points": 5.71,
+      "points": 37.71,
       "rank": 3
     },
     {
@@ -49,16 +49,16 @@
       "base": 25,
       "theoretical": 10,
       "complexity": "O(n) expected",
-      "runtime_ms": 287.5318,
-      "runtime_points": 0.04,
-      "points": 35.04,
+      "runtime_ms": 290.2545,
+      "runtime_points": 0.03,
+      "points": 35.03,
       "rank": 4
     }
   ],
   "not_scored": [
     {
       "file": "day1/Jacob.java",
-      "status": "modified after 23:00 PT deadline"
+      "status": "Execution failed: io.file.spi.FileSystemProvider.newInputStream(FileSystemProvider.java:371)\n\tat java.base/java.nio.file.Files.newInputStream(Files.java:154)\n\tat java.base/java.nio.file.Files.newBufferedReader(Files.java:2645)\n\tat java.base/java.nio.file.Files.readAllLines(Files.java:3085)\n\tat java.base/java.nio.file.Files.readAllLines(Files.java:3122)\n\tat day1.Jacob.main(Jacob.java:15)\n\nAOC26_DUR"
     }
   ]
 }
