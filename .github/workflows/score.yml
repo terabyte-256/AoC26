@@ -2,8 +2,8 @@ name: AoC26 daily leaderboard
 
 on:
   schedule:
-    # 07:15 UTC Dec 2-13 = 23:15 PST Dec 1-12.
-    - cron: '15 7 2-13 12 *'
+    # 07:59 UTC Dec 2-13 = 23:59 PST Dec 1-12.
+    - cron: '59 7 2-13 12 *'
   workflow_dispatch:
     inputs:
       day:

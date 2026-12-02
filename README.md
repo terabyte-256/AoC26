@@ -1,6 +1,6 @@
 # AoC26
 
-**Daily submission deadline: 23:00 Pacific Time (PST in December).** The leaderboard is scheduled to update at 23:15 Pacific Time (GitHub Actions schedules can be delayed).
+**Daily submission deadline: 23:59 Pacific Time (PST in December).** The leaderboard is scheduled to update at 23:59 Pacific Time (GitHub Actions schedules can be delayed).
 
 ## Submitting
 
@@ -27,7 +27,7 @@ Each program reads the shared `numbers.txt` (or standard input). Output can cont
 
 The owner of a submission is the **Git commit author who changed the most lines on that file** (total lines added plus deleted across its Git history). Ties go to the author with more commits and then email order. For GitHub noreply email addresses, the username is used; otherwise the Git author name is used. Commit authorship can be spoofed, so this is a convenience rule rather than identity verification. One player's best-scoring file per day counts; making more files does not multiply points.
 
-Commit and merge your solution into the default branch **before 23:00 Pacific Time**. The scorer excludes files with a later last-commit timestamp. Late PR merges are not automatically included. Since Git commit timestamps are editable, organizers should review borderline cases.
+Commit and merge your solution into the default branch **before 23:59 Pacific Time**. The scorer excludes files with a later last-commit timestamp. Late PR merges are not automatically included. Since Git commit timestamps are editable, organizers should review borderline cases.
 
 ## Scoring
 

@@ -64,7 +64,7 @@ def ensure_image(image: str):
 
 
 def deadline(day: int) -> dt.datetime:
-    return dt.datetime(YEAR, 12, day, 23, 0, tzinfo=LA)
+    return dt.datetime(YEAR, 12, day, 23, 59, tzinfo=LA)
 
 
 def day_from_request(requested: str) -> int:
@@ -77,7 +77,7 @@ def day_from_request(requested: str) -> int:
     else:
         if now.year != YEAR or now.month != 12:
             raise ValueError('Outside December 2026: provide a day in workflow_dispatch')
-        day = min(12, now.day if now.hour >= 23 else now.day - 1)
+        day = min(12, now.day if now >= deadline(now.day) else now.day - 1)
     if not 1 <= day <= 12:
         raise ValueError('Day must be between 1 and 12')
     if now < deadline(day):
@@ -348,7 +348,7 @@ def build(day: int, output: Path):
         try:
             author, edits = file_owner(file)
             if modified_after_deadline(file, day) and not (day == 1 and name == "Jacob.java"):
-                records.append({'file': rel, 'owner': author, 'edits': edits, 'status': 'modified after 23:00 PT deadline'})
+                records.append({'file': rel, 'owner': author, 'edits': edits, 'status': 'modified after 23:59 PT deadline'})
                 continue
             complexity = complexity_estimate(file, overrides)
             output_lines, runtime_ms, error = run_submission(file, data, aliases.get(name, []))
@@ -376,7 +376,7 @@ def main():
         if args.day is None:
             parser.error('--day is required for benchmarking')
         if dt.datetime.now(LA) < deadline(args.day):
-            parser.error('Cannot score before 23:00 Pacific deadline')
+            parser.error('Cannot score before 23:59 Pacific deadline')
         build(args.day, args.output)
 
 
