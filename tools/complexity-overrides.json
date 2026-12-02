@@ -1,1 +1,22 @@
-{}
+{
+  "day1/rawDogWithViBtw.zig": {
+    "label": "O(n) expected",
+    "points": 10
+  },
+  "day1/Christian Solution 2.jl": {
+    "label": "O(n) expected",
+    "points": 10
+  },
+  "day1/Kimi.cpp": {
+    "label": "O(n + M)",
+    "points": 9
+  },
+  "day1/koreanricemonkey_day1.cpp": {
+    "label": "O(n + k log k) expected",
+    "points": 7
+  },
+  "day1/Jacob.java": {
+    "label": "O(n) expected",
+    "points": 10
+  }
+}
