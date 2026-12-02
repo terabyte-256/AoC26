@@ -37,12 +37,19 @@ function main()
         num_1 = 1
         num_2 = 1
         num_3 = 1
+        fq_1 = look(num_1)
+        fq_2 = fq_1
+        fq_3 = fq_1
 
         for i in 1:length(numbers)
             fq = look(i)
-            if fq > look(num_3) && fq != look(num_2) && fq != look(num_1)
+            val = numbers[i]
+            if val == numbers[num_1] || val == numbers[num_2] || val == numbers[num_3]
+                continue
+            end
+            if fq > look(num_3) 
                 num_3 = i
-                if fq > look(num_2) && fq != look(num_1)
+                if fq > look(num_2)
                     num_3, num_2 = num_2, i
                     if fq > look(num_1)
                         num_2, num_1 = num_1, i
