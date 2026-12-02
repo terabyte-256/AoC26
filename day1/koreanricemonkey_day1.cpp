@@ -7,15 +7,15 @@
 using namespace std;
 
 int main(int argc, char* argv[]) {
-    ifstreamfile(argc > 1 ? argv[1] : "numbers.txt");
+    ifstream file(argc > 1 ? argv[1] : "koreanricemonkeynumbers.txt");
 
     if (!file) {
-        cerr << "Unable to open numbers.txt\n";
+        cerr << "Unable to open koreanricemonkeynumbers.txt\n";
         return 1;
     }
 
     unordered_map<long long, int> counts;
-    counts.reserve(6);
+    counts.reserve(500);
 
     long long num;
     while (file >> num) {
@@ -26,19 +26,25 @@ int main(int argc, char* argv[]) {
         counts.begin(), counts.end()
     );
 
-    if (idList.size() != 6) {
+    if (idList.size() < 3) {
         cerr << "Expected six distinct IDs\n";
         return 1;
     }
 
-    sorts (ids.begin(), ids.end(),
+    sort(idList.begin(), idList.end(),
         [](const auto& a, const auto& b) {
             return a.second > b.second;
         });
+
+        int n = idList.size();
     
-        long long part1 = ids[0].first * ids[1].first * ids[2].first;
+        long long part1 = idList[0].first * idList[1].first * idList[2].first;
+
+        long long part2 = idList[n - 1].first * idList[n - 2].first * 
+                idList[n-3].first;
 
         cout << part1 << '\n';
+        cout << part2 << '\n';
 
         return 0;
 }
