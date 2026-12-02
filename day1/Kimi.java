@@ -10,7 +10,7 @@ class Kattio extends PrintWriter {
     }
     public Kattio(String problemName) throws IOException {
         super(System.out);
-        r = new BufferedReader(new FileReader(problemName + ".txt"));
+        r = new BufferedReader(new FileReader("day1/" + problemName + ".txt"));
     }
     public String next() {
         try {
