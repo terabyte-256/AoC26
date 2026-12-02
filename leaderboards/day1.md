@@ -4,10 +4,10 @@ Scored after the 23:00 Pacific deadline. Runtime is measured execution time, not
 
 | Rank | Player | File | P1 | P2 | Est. complexity | Runtime (ms) | Points |
 |---:|---|---|:---:|:---:|---|---:|---:|
-| 1 | terabyte-256 | `rawDogWithViBtw.zig` | Y | Y | O(n) expected | 1.601 | 45.00 |
-| 2 | KimiGets0FPS | `Kimi.cpp` | Y | Y | O(n + M) | 2.791 | 39.74 |
-| 3 | TeamOmegaShin | `koreanricemonkey_day1.cpp` | Y | Y | O(n + k log k) expected | 2.647 | 38.05 |
-| 4 | TimiParkinson | `Christian Solution 2.jl` | Y | Y | O(n) expected | 445.601 | 35.04 |
+| 1 | terabyte-256 | `rawDogWithViBtw.zig` | Y | Y | O(n) expected | 1.148 | 45.00 |
+| 2 | KimiGets0FPS | `Kimi.cpp` | Y | Y | O(n + M) | 2.081 | 39.51 |
+| 3 | TeamOmegaShin | `koreanricemonkey_day1.cpp` | Y | Y | O(n + k log k) expected | 1.974 | 37.81 |
+| 4 | TimiParkinson | `Christian Solution 2.jl` | Y | Y | O(n) expected | 305.421 | 35.04 |
 
 ## Selected files not scored
 

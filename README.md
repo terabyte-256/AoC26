@@ -62,8 +62,8 @@ Included adapters: Python, JavaScript, TypeScript (Node strip-types), C, C++, Go
 | Rank | Player | Points | Stars | Days scored |
 |---:|---|---:|---:|---:|
 | 1 | terabyte-256 | 45.00 | 2 | 1 |
-| 2 | KimiGets0FPS | 39.74 | 2 | 1 |
-| 3 | TeamOmegaShin | 38.05 | 2 | 1 |
+| 2 | KimiGets0FPS | 39.51 | 2 | 1 |
+| 3 | TeamOmegaShin | 37.81 | 2 | 1 |
 | 4 | TimiParkinson | 35.04 | 2 | 1 |
 
 ## Daily Results
