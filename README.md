@@ -61,9 +61,11 @@ Included adapters: Python, JavaScript, TypeScript (Node strip-types), C, C++, Go
 
 | Rank | Player | Points | Stars | Days scored |
 |---:|---|---:|---:|---:|
-| - | No scored submissions yet | 0 | 0 | 0 |
+| 1 | TeamOmegaShin | 43.00 | 2 | 1 |
+| 2 | KimiGets0FPS | 38.18 | 2 | 1 |
+| 3 | TimiParkinson | 29.06 | 2 | 1 |
 
 ## Daily Results
 
-Results appear here after scoring.
+- [Day 1](leaderboards/day1.md)
 <!-- AOC26-LEADERBOARD-END -->

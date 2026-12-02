@@ -1,0 +1,55 @@
+{
+  "day": 1,
+  "year": 2026,
+  "players": [
+    {
+      "owner": "TeamOmegaShin",
+      "file": "day1/koreanricemonkey_day1.cpp",
+      "p1": true,
+      "p2": true,
+      "base": 25,
+      "theoretical": 8,
+      "complexity": "one loop (review recommended)",
+      "runtime_ms": 2.5058,
+      "runtime_points": 10.0,
+      "points": 43.0,
+      "rank": 1
+    },
+    {
+      "owner": "KimiGets0FPS",
+      "file": "day1/Kimi.cpp",
+      "p1": true,
+      "p2": true,
+      "base": 25,
+      "theoretical": 4,
+      "complexity": "multiple loops (review recommended)",
+      "runtime_ms": 2.7286,
+      "runtime_points": 9.18,
+      "points": 38.18,
+      "rank": 2
+    },
+    {
+      "owner": "TimiParkinson",
+      "file": "day1/Christian Solution 2.jl",
+      "p1": true,
+      "p2": true,
+      "base": 25,
+      "theoretical": 4,
+      "complexity": "multiple loops (review recommended)",
+      "runtime_ms": 429.9011,
+      "runtime_points": 0.06,
+      "points": 29.06,
+      "rank": 3
+    }
+  ],
+  "not_scored": [
+    {
+      "file": "day1/Jacob.java",
+      "status": "error: [Errno 1] Operation not permitted: '/tmp/aoc26-build-aqjc26j6/day1'"
+    },
+    {
+      "file": "day1/rawDogWithViBtw.zig",
+      "status": "error: [Errno 1] Operation not permitted: '/tmp/aoc26-build-weu5c1k0/zig-local/z'"
+    }
+  ]
+}
