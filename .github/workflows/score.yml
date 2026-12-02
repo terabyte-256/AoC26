@@ -2,12 +2,12 @@ name: AoC26 daily leaderboard
 
 on:
   schedule:
-    - cron: '15 23 1-12 12 *'
-      timezone: 'America/Los_Angeles'
+    # 07:15 UTC Dec 2-13 = 23:15 PST Dec 1-12.
+    - cron: '15 7 2-13 12 *'
   workflow_dispatch:
     inputs:
       day:
-        description: 'December day to rescore (1-25); blank = current/last finished day'
+        description: 'December day to rescore (1-12); blank = current/last finished day'
         required: false
         type: string
 
@@ -20,6 +20,7 @@ concurrency:
 
 jobs:
   benchmark:
+    if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     permissions:
@@ -40,7 +41,7 @@ jobs:
           DAY="$(python3 tools/bench.py --select-day "$REQUESTED_DAY")"
           echo "day=$DAY" >> "$GITHUB_OUTPUT"
           echo "Scoring day $DAY"
-      - name: Run each top-level source file in an isolated Docker container
+      - name: Run organizer-selected source files in an isolated Docker container
         env:
           DAY: ${{ steps.select.outputs.day }}
         run: |
@@ -61,6 +62,7 @@ jobs:
       - name: Checkout trusted default branch
         uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.repository.default_branch }}
           fetch-depth: 0
       - uses: actions/download-artifact@v4
         with:
@@ -82,4 +84,3 @@ jobs:
             git commit -m "Score AoC26 day ${DAY}"
             git push
           fi
-

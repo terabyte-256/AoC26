@@ -21,9 +21,9 @@ AoC26/
   leaderboards/
 ```
 
-Every **regular file immediately inside `dayN/`, except `numbers.txt`**, is treated as an independent submission. Unsupported extensions are reported as unsupported; see `tools/bench.py` for the included language adapters. Subdirectories are not treated as submissions. The filename does **not** determine the author.
+Only regular source files explicitly selected in `tools/submissions.json` by the organizer are scored. Each filename is relative to its `dayN/` directory, and spaces are supported. `numbers.txt` is never scored. Unsupported extensions are reported as unsupported; see `tools/bench.py` for the included language adapters. Subdirectories are not treated as submissions. The filename does **not** determine the author.
 
-Each program reads `numbers.txt` from its own day directory (or standard input) and prints **Part 1** on the first line and **Part 2** on the second line, with no other standard-output text. A Part 1-only attempt may print one line.
+Each program reads the shared `numbers.txt` (or standard input). Output can contain labels, extra lines, or debug messages, on stdout or stderr, in any order. Each expected answer must appear as a complete integer in all three runs to receive credit. Each submission receives only its own source and shared input; organizer-configured legacy input aliases contain identical input bytes.
 
 The owner of a submission is the **Git commit author who changed the most lines on that file** (total lines added plus deleted across its Git history). Ties go to the author with more commits and then email order. For GitHub noreply email addresses, the username is used; otherwise the Git author name is used. Commit authorship can be spoofed, so this is a convenience rule rather than identity verification. One player's best-scoring file per day counts; making more files does not multiply points.
 
@@ -42,7 +42,7 @@ There are **no submission-speed bonuses**. Everyone who submits by the deadline 
 | Measured runtime (both parts correct only) | Up to 10 |
 | **Maximum daily score** | **45** |
 
-Runtime uses the median of three executions of the program (compilation excluded) with network disabled in an isolated Docker container. The fastest **fully correct** submission gets 10 runtime points; others receive `10 × (fastest time / their time)` rounded to 2 decimal places. Runtimes are relative, so scores can change if a faster valid solution is added on a rerun.
+Runtime uses the median of three fresh executions of the program (ahead-of-time compilation excluded; process startup and JIT compilation included) with network disabled in an isolated Docker container. The fastest **fully correct** submission gets 10 runtime points; others receive `10 × (fastest time / their time)` rounded to 2 decimal places. Runtimes are relative, so scores can change if a faster valid solution is added on a rerun.
 
 **Theoretical complexity cannot be determined exactly for arbitrary code by an automated workflow.** The workflow uses an intentionally coarse static estimate (such as loop nesting in Python) that may not reflect true Big-O complexity. For a fair contest, the organizer should review complexity and add overrides in `tools/complexity-overrides.json` (e.g. `{"day1/alice.py": {"label": "O(n log n)", "points": 7}}`). Only these organizer-reviewed overrides should be considered authoritative. Theoretical points should be treated as provisional otherwise.
 
@@ -54,7 +54,7 @@ AI may be used to understand syntax, documentation, libraries, and general progr
 
 ## Language support
 
-Included adapters: Python, JavaScript, TypeScript (Node strip-types), C, C++, Go, Rust, Java, Ruby, Bash, and Zig 0.17.1. Each source file is executed independently, so solutions should be self-contained and only read their day input and standard library; they cannot fetch packages from the network. Add more language adapters in `tools/bench.py` as needed.
+Included adapters: Python, JavaScript, TypeScript (Node strip-types), C, C++, Go, Rust, Java, Ruby, Bash, Julia 1.13.4, and Zig 0.17.1. Each source file is executed independently, so solutions should be self-contained and only read their day input and standard library; they cannot fetch packages from the network. Add more language adapters in `tools/bench.py` as needed.
 
 <!-- AOC26-LEADERBOARD-START -->
 ## Overall Leaderboard
@@ -67,4 +67,3 @@ Included adapters: Python, JavaScript, TypeScript (Node strip-types), C, C++, Go
 
 Results appear here after scoring.
 <!-- AOC26-LEADERBOARD-END -->
-

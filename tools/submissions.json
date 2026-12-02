@@ -1,0 +1,16 @@
+{
+  "1": {
+    "files": [
+      "Christian Solution 2.jl",
+      "Jacob.java",
+      "Kimi.cpp",
+      "koreanricemonkey_day1.cpp",
+      "rawDogWithViBtw.zig"
+    ],
+    "input_aliases": {
+      "koreanricemonkey_day1.cpp": [
+        "koreanricemonkeynumbers.txt"
+      ]
+    }
+  }
+}
