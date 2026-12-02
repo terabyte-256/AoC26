@@ -33,7 +33,11 @@ RUNTIMES = {
     '.go': ('golang:1.25-bookworm', ['/work/solution'], ['go', 'build', '-o', '/work/solution', '{source}']),
     '.rs': ('rust:1.91-bookworm', ['/work/solution'], ['rustc', '-O', '{source}', '-o', '/work/solution']),
     '.java': ('eclipse-temurin:25-jdk', ['java', '-cp', '/work', '{stem}'], ['javac', '-d', '/work', '{source}']),
-    '.jl': ('julia:1.13.4-bookworm', ['julia', '--startup-file=no', '--history-file=no', '{source}'], None),
+    '.jl': (
+        'aoc26-julia:1.13.4',
+        ['julia', '--startup-file=no', '--history-file=no', '-J', '/work/sysimage.so', '{source}'],
+        ['julia', '--startup-file=no', '-e', 'using PackageCompiler; create_sysimage([], sysimage_path="/work/sysimage.so", precompile_execution_file="{source}")']
+    ),
     '.rb': ('ruby:3.4-slim', ['ruby', '{source}'], None),
     '.sh': ('python:3.13-slim', ['bash', '{source}'], None),
     '.zig': ('aoc26-zig:0.17.1', ['/work/solution'], ['zig', 'build-exe', '-O', 'ReleaseFast', '-femit-bin=/work/solution', '{source}']),
@@ -46,6 +50,9 @@ def ensure_image(image: str):
         return
     if image == 'aoc26-zig:0.17.1':
         subprocess.run(['docker', 'build', '--quiet', '-t', image, '-f', 'tools/Dockerfile.zig', '.'],
+                       cwd=ROOT, check=True, timeout=360)
+    elif image == 'aoc26-julia:1.13.4':
+        subprocess.run(['docker', 'build', '--quiet', '-t', image, '-f', 'tools/Dockerfile.julia', '.'],
                        cwd=ROOT, check=True, timeout=360)
     else:
         inspect = subprocess.run(['docker', 'image', 'inspect', image],
