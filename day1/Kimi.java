@@ -51,23 +51,33 @@ class Main {
         return productTopThree(occurences, descending);
     }
 
-    private static HashMap<Integer, Integer> countByID(ArrayList<Integer> id) {
-        HashMap<Integer, Integer> count = new HashMap<>();
+    private static int[] countByID(ArrayList<Integer> id) {
+        // // Since we know N is approximately 2000, and M is approximately 1000, we can use arrays instead of HashMaps for O(N+M) time
+        int max = Collections.max(id);
+        int[] count = new int[max + 1];
+
         for (int i = 0; i < id.size(); i++) {
-            count.put(id.get(i), count.getOrDefault(id.get(i), 0) + 1);
+            count[id.get(i)]++;
         }
+
         return count;
+
+        // HashMap<Integer, Integer> count = new HashMap<>();
+        // for (int i = 0; i < id.size(); i++) {
+        //     count.put(id.get(i), count.getOrDefault(id.get(i), 0) + 1);
+        // }
+        // return count;
     }
 
-    private static List<Integer>[] countByOccurences(HashMap<Integer, Integer> count, int maxOccurences) {
+    private static List<Integer>[] countByOccurences(int[] count, int maxOccurences) {
         List<Integer>[] occurences = new List[maxOccurences + 1];
-        for (Map.Entry<Integer, Integer> entry : count.entrySet()) {
-            int key = entry.getKey();
-            int value = entry.getValue();
-            if (occurences[value] == null) {
-                occurences[value] = new ArrayList<>();
+        for (int i = 0; i < count.length; i++) {
+            if (count[i] > 0) {
+                if (occurences[count[i]] == null) {
+                    occurences[count[i]] = new ArrayList<>();
+                }
+                occurences[count[i]].add(i);
             }
-            occurences[value].add(key);
         }
         return occurences;
     }
