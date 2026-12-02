@@ -29,12 +29,16 @@ class Main {
     public static void main(String[] args) throws IOException{
         Kattio io = new Kattio("numbers");
 
-        int[] nums = new int[2012];
-        for (int i = 0; i < nums.length; i++) {
-            nums[i] = io.nextInt();
+        ArrayList<Integer> nums = new ArrayList<>();
+        while (true) {
+            try {
+                nums.add(io.nextInt());
+            } catch (Exception e) {
+                break;
+            }
         }
 
-        List<Integer>[] occurences = countByOccurences(countByID(nums));
+        List<Integer>[] occurences = countByOccurences(countByID(nums), nums.size());
 
         io.println(solution(occurences, true));  // Part 1
 
@@ -47,16 +51,16 @@ class Main {
         return productTopThree(occurences, descending);
     }
 
-    private static HashMap<Integer, Integer> countByID(int[] id) {
+    private static HashMap<Integer, Integer> countByID(ArrayList<Integer> id) {
         HashMap<Integer, Integer> count = new HashMap<>();
-        for (int i = 0; i < id.length; i++) {
-            count.put(id[i], count.getOrDefault(id[i], 0) + 1);
+        for (int i = 0; i < id.size(); i++) {
+            count.put(id.get(i), count.getOrDefault(id.get(i), 0) + 1);
         }
         return count;
     }
 
-    private static List<Integer>[] countByOccurences(HashMap<Integer, Integer> count) {
-        List<Integer>[] occurences = new List[2013];
+    private static List<Integer>[] countByOccurences(HashMap<Integer, Integer> count, int maxOccurences) {
+        List<Integer>[] occurences = new List[maxOccurences + 1];
         for (Map.Entry<Integer, Integer> entry : count.entrySet()) {
             int key = entry.getKey();
             int value = entry.getValue();
@@ -65,7 +69,6 @@ class Main {
             }
             occurences[value].add(key);
         }
-
         return occurences;
     }
 
