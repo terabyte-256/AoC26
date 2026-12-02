@@ -10,6 +10,9 @@
     "input_aliases": {
       "koreanricemonkey_day1.cpp": [
         "koreanricemonkeynumbers.txt"
+      ],
+      "Jacob.java": [
+        "day1/jacobnumbers.txt"
       ]
     }
   }
