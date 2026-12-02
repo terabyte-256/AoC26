@@ -29,11 +29,11 @@ function main()
         end
     end
     
-    println("The most common number is: ", num_1, " with frequency: ", frequencyTable[num_1])
-    println("The second most common number is: ", num_2, " with frequency: ", frequencyTable[num_2])
-    println("The third most common number is: ", num_3, " with frequency: ", frequencyTable[num_3])
-    println("The product of the three most common numbers is: ", num_1 * num_2 * num_3)
-
+    #println("The most common number is: ", num_1, " with frequency: ", frequencyTable[num_1])
+    #println("The second most common number is: ", num_2, " with frequency: ", frequencyTable[num_2])
+    #println("The third most common number is: ", num_3, " with frequency: ", frequencyTable[num_3])
+    #println("The product of the three most common numbers is: ", num_1 * num_2 * num_3)
+    println(num_1 * num_2 * num_3)
 
     #LEAST COMMON (PART 2)
 
@@ -54,10 +54,11 @@ function main()
         end
     end
 
-    println("The least common number is: ", num_1, " with frequency: ", frequencyTable[num_1])
-    println("The second least common number is: ", num_2, " with frequency: ", frequencyTable[num_2])
-    println("The third least common number is: ", num_3, " with frequency: ", frequencyTable[num_3])
-    println("The product of the three least common numbers is: ", num_1 * num_2 * num_3)
+    #println("The least common number is: ", num_1, " with frequency: ", frequencyTable[num_1])
+    #println("The second least common number is: ", num_2, " with frequency: ", frequencyTable[num_2])
+    #println("The third least common number is: ", num_3, " with frequency: ", frequencyTable[num_3])
+    #println("The product of the three least common numbers is: ", num_1 * num_2 * num_3)
+    println(num_1 * num_2 * num_3)
 end
 
 main()

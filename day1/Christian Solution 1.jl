@@ -56,10 +56,11 @@ function main()
         end
     end
 
-    println("The most common number is: ", numbers[num_1], " with frequency: ", look(num_1))
-    println("The second most common number is: ", numbers[num_2], " with frequency: ", look(num_2))
-    println("The third most common number is: ", numbers[num_3], " with frequency: ", look(num_3))
-    println("The product of the three most common numbers is: ", numbers[num_1] * numbers[num_2] * numbers[num_3])
+    #println("The most common number is: ", numbers[num_1], " with frequency: ", look(num_1))
+    #println("The second most common number is: ", numbers[num_2], " with frequency: ", look(num_2))
+    #println("The third most common number is: ", numbers[num_3], " with frequency: ", look(num_3))
+    #println("The product of the three most common numbers is: ", numbers[num_1] * numbers[num_2] * numbers[num_3])
+    println(numbers[num_1] * numbers[num_2] * numbers[num_3])
 
 
     #LEAST COMMON (PART 2)
@@ -80,10 +81,11 @@ function main()
         end
     end
 
-    println("The least common number is: ", numbers[num_1], " with frequency: ", look(num_1))
-    println("The second least common number is: ", numbers[num_2], " with frequency: ", look(num_2))
-    println("The third least common number is: ", numbers[num_3], " with frequency: ", look(num_3))
-    println("The product of the three least common numbers is: ", numbers[num_1] * numbers[num_2] * numbers[num_3])
+    #println("The least common number is: ", numbers[num_1], " with frequency: ", look(num_1))
+    #println("The second least common number is: ", numbers[num_2], " with frequency: ", look(num_2))
+    #println("The third least common number is: ", numbers[num_3], " with frequency: ", look(num_3))
+    #println("The product of the three least common numbers is: ", numbers[num_1] * numbers[num_2] * numbers[num_3])
+    println(numbers[num_1] * numbers[num_2] * numbers[num_3])
 end
 
 main()
