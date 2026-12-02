@@ -6,7 +6,7 @@ module AuxiliaryFunctions
 
     #
     function getFrequency(rep::BigInt, base::BigInt, array::Vector{BigInt})::Function
-        return function (index::BigInt)::BigInt
+        return function (index::BigInt)
             return floor(rep/array[index]) % base
         end
     end
@@ -15,7 +15,7 @@ end
 
 module Main
 
-    filepath::String = joinpath(@__DIR__, "input.txt")
+    filepath::String = joinpath(@__DIR__, "numbers.txt")
     numbers::Vector{BigInt} = parse.(BigInt, eachline(filepath))
 
     base::BigInt = length(numbers) + 1
