@@ -18,7 +18,7 @@ module AuxiliaryFunctions
     """
     function getFrequency(rep, base, array)
         return function (index)
-            return (rep ÷ array[index]) % base
+            return (rep ÷ (base^array[index])) % base
         end
     end
 end
