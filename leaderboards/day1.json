@@ -10,7 +10,7 @@
       "base": 25,
       "theoretical": 10,
       "complexity": "O(n) expected",
-      "runtime_ms": 1.1477,
+      "runtime_ms": 1.0654,
       "runtime_points": 10.0,
       "points": 45.0,
       "rank": 1
@@ -23,9 +23,9 @@
       "base": 25,
       "theoretical": 9,
       "complexity": "O(n + M)",
-      "runtime_ms": 2.0813,
-      "runtime_points": 5.51,
-      "points": 39.51,
+      "runtime_ms": 1.7418,
+      "runtime_points": 6.12,
+      "points": 40.12,
       "rank": 2
     },
     {
@@ -36,9 +36,9 @@
       "base": 25,
       "theoretical": 7,
       "complexity": "O(n + k log k) expected",
-      "runtime_ms": 1.9739,
-      "runtime_points": 5.81,
-      "points": 37.81,
+      "runtime_ms": 1.5299,
+      "runtime_points": 6.96,
+      "points": 38.96,
       "rank": 3
     },
     {
@@ -49,7 +49,7 @@
       "base": 25,
       "theoretical": 10,
       "complexity": "O(n) expected",
-      "runtime_ms": 305.421,
+      "runtime_ms": 291.3438,
       "runtime_points": 0.04,
       "points": 35.04,
       "rank": 4
@@ -58,7 +58,7 @@
   "not_scored": [
     {
       "file": "day1/Jacob.java",
-      "status": "Execution failed: io.file.spi.FileSystemProvider.newInputStream(FileSystemProvider.java:371)\n\tat java.base/java.nio.file.Files.newInputStream(Files.java:154)\n\tat java.base/java.nio.file.Files.newBufferedReader(Files.java:2645)\n\tat java.base/java.nio.file.Files.readAllLines(Files.java:3085)\n\tat java.base/java.nio.file.Files.readAllLines(Files.java:3122)\n\tat day1.Jacob.main(Jacob.java:15)\n\nAOC26_DUR"
+      "status": "Execution failed: exit 1: Exception in thread \"main\" java.nio.file.NoSuchFileException: day1/numbers.txt\n\tat java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:92)\n\tat java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106)\n\tat java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111)\n\tat java.base/sun.nio.fs.UnixFileSystemPro"
     }
   ]
 }
