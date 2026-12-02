@@ -186,7 +186,7 @@ def docker_command(image: str, scratch: Path, day_dir: Path, command: list[str])
         'docker', 'run', '--rm', '-i', '--network', 'none', '--read-only',
         '--cpus', '1', '--memory', '768m', '--pids-limit', '80',
         '--security-opt', 'no-new-privileges', '--cap-drop', 'ALL',
-        '--user', '65534:65534', '--tmpfs', '/tmp:rw,nosuid,nodev,size=64m',
+        '--user', f'{os.getuid()}:{os.getgid()}', '--tmpfs', '/tmp:rw,nosuid,nodev,size=64m',
         '-e', 'HOME=/work', '-e', 'TMPDIR=/work', '-e', 'GOCACHE=/work/gocache',
         '-e', 'GOPATH=/work/go', '-e', 'GOTMPDIR=/work',
         '-e', 'JULIA_DEPOT_PATH=/work/julia', '-e', 'JULIA_NUM_THREADS=1',
@@ -236,7 +236,7 @@ def run_submission(file: Path, data: bytes, aliases: list[str] | None = None) ->
     with (tempfile.TemporaryDirectory(prefix='aoc26-build-') as scratch_dir,
           tempfile.TemporaryDirectory(prefix='aoc26-input-') as input_dir):
         scratch = Path(scratch_dir)
-        scratch.chmod(0o777)
+        scratch.chmod(0o700)
         # Mount only the selected source and shared input, not other submissions.
         stage = Path(input_dir)
         stage.chmod(0o755)
