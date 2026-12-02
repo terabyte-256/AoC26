@@ -19,7 +19,7 @@ module Main
     numbers::Vector{BigInt} = parse.(BigInt, eachline(filepath))
 
     base::BigInt = length(numbers) + 1
-    rep:BigInt = AuxiliaryFunctions.encodePolynomial(base, numbers)
+    rep::BigInt = AuxiliaryFunctions.encodePolynomial(base, numbers)
     look(index::BigInt) = AuxiliaryFunctions.getFrequency(rep, base, numbers)(index)
 
     num_1 = 1
