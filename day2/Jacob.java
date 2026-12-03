@@ -7,8 +7,53 @@ import java.nio.file.Path;
 public class Jacob {
     
     public static void main(String[] args) throws IOException {
-        String input = Files.readAllLines(Path.of("day2/jacobinput.txt")).get(0);
-       System.out.println(distance(input));
+        String input = Files.readAllLines(Path.of("day2/input.txt")).get(0);
+        String pt1 = new String(input);
+        String pt2 = new String(input);
+        System.out.println(distance(pt1)); //pt1
+
+        String[] rPref = {"r", "v", "b", "g", "y", "o"};
+        String[] oPref = {"o", "r", "v", "b", "g", "y"};
+        String[] yPref = {"y", "o", "r", "v", "b", "g"};
+        String[] gPref = {"g", "y", "o", "r", "v", "b"};
+        String[] bPref = {"b", "g", "y", "o", "r", "v"};
+        String[] vPref = {"v", "b", "g", "y", "o", "r"};
+
+        int newlen = 0;
+        String[] tar = rPref;
+        String current = "r";
+        while (pt2.length() > 0) {
+            switch (current) {
+                case "r":
+                    tar = rPref;
+                    break;
+                case "o":
+                    tar = oPref;
+                    break;
+                case "y":
+                    tar = yPref;
+                    break;
+                case "g":
+                    tar = gPref;
+                    break;
+                case "b":
+                    tar = bPref;
+                    break;
+                case "v":
+                    tar = vPref;
+                    break;
+            }
+            for (int i = 0; i < 6; i++) {
+                if (pt2.contains(tar[i])) {
+                    int ind = pt2.indexOf(tar[i]);
+                    pt2 = pt2.substring(0, ind) + pt2.substring(ind + 1, pt2.length());
+                    current = tar[i];
+                    newlen += 6 - i;
+                    break;
+                }
+            }
+        }
+        System.out.println(newlen);
 
     }
 
