@@ -9,7 +9,7 @@ long long getDistance(const string& program, const array<array<int, 128>, 128>& 
 string rearrangeColors(const string& program, const string& b);
 
 int main() {
-    ifstream fin("numbers.txt");
+    ifstream fin("input.txt");
     if (!fin) { cerr << "Failed to open numbers.txt\n"; return 1; }
     string program;
     if (!(fin >> program)) { cerr << "No input..?\n"; return 1; }
