@@ -38,5 +38,25 @@
         "koreanricemonkeyinput.txt"
       ]
     }
+  },
+  "3": {
+    "input_file": "input.txt",
+    "files": [
+      "squarepain.zig",
+      "Kimi.cpp",
+      "koreanricemonkeyday3.cpp"
+    ],
+    "input_aliases": {
+      "squarepain.zig": [
+        "input.txt"
+      ],
+      "Kimi.cpp": [
+        "input.txt"
+      ],
+      "koreanricemonkeyday3.cpp": [
+        "input.txt",
+        "koreanricemonkeyforest.txt"
+      ]
+    }
   }
 }
