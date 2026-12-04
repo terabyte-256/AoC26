@@ -349,7 +349,10 @@ def build(day: int, output: Path):
             continue
         try:
             author, edits = file_owner(file)
-            if modified_after_deadline(file, day) and not (day == 1 and name == "Jacob.java"):
+            if modified_after_deadline(file, day) and (day, name) not in {
+                (1, "Jacob.java"),
+                (2, "koreanricemonkeyday2.cpp"),
+            }:
                 records.append({'file': rel, 'owner': author, 'edits': edits, 'status': 'modified after 23:59 PT deadline'})
                 continue
             complexity = complexity_estimate(file, overrides)
