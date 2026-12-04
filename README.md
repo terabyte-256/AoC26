@@ -61,9 +61,9 @@ Included adapters: Python, JavaScript, TypeScript (Node strip-types), C, C++, Go
 
 | Rank | Player | Points | Stars | Days scored |
 |---:|---|---:|---:|---:|
-| 1 | terabyte-256 | 90.00 | 4 | 2 |
-| 2 | KimiGets0FPS | 81.11 | 4 | 2 |
-| 3 | TeamOmegaShin | 79.46 | 4 | 2 |
+| 1 | terabyte-256 | 135.00 | 6 | 3 |
+| 2 | TeamOmegaShin | 118.68 | 6 | 3 |
+| 3 | KimiGets0FPS | 81.11 | 4 | 2 |
 | 4 | Jacob Leung | 65.49 | 4 | 2 |
 | 5 | TimiParkinson | 35.04 | 2 | 1 |
 
@@ -71,4 +71,5 @@ Included adapters: Python, JavaScript, TypeScript (Node strip-types), C, C++, Go
 
 - [Day 1](leaderboards/day1.md)
 - [Day 2](leaderboards/day2.md)
+- [Day 3](leaderboards/day3.md)
 <!-- AOC26-LEADERBOARD-END -->
