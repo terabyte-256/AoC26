@@ -15,5 +15,28 @@
         "day1/numbers.txt"
       ]
     }
+  },
+  "2": {
+    "input_file": "input.txt",
+    "files": [
+      "Jacob.java",
+      "Kimi.cpp",
+      "iusevimbtw.zig",
+      "koreanricemonkeyday2.cpp"
+    ],
+    "input_aliases": {
+      "Jacob.java": [
+        "day2/input.txt"
+      ],
+      "Kimi.cpp": [
+        "input.txt"
+      ],
+      "iusevimbtw.zig": [
+        "input.txt"
+      ],
+      "koreanricemonkeyday2.cpp": [
+        "koreanricemonkeyinput.txt"
+      ]
+    }
   }
 }

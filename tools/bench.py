@@ -326,7 +326,9 @@ def selected_files(day: int) -> tuple[list[str], dict]:
 
 def build(day: int, output: Path):
     directory = ROOT / f'day{day}'
-    input_file = directory / 'numbers.txt'
+    config = json.loads((ROOT / 'tools' / 'submissions.json').read_text())
+    input_name = config.get(str(day), {}).get('input_file', 'numbers.txt')
+    input_file = directory / input_name
     if not input_file.is_file() or input_file.is_symlink():
         raise RuntimeError(f'Missing {input_file.relative_to(ROOT)}')
     data = input_file.read_bytes()
