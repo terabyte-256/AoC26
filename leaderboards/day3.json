@@ -8,11 +8,11 @@
       "p1": true,
       "p2": true,
       "base": 25,
-      "theoretical": 10,
-      "complexity": "O(n^3), fixed-width bitsets",
-      "runtime_ms": 2.1058,
+      "theoretical": 9,
+      "complexity": "O(n^3 * ceil(n/w))",
+      "runtime_ms": 1.9074,
       "runtime_points": 10.0,
-      "points": 45.0,
+      "points": 44.0,
       "rank": 1
     },
     {
@@ -22,10 +22,10 @@
       "p2": true,
       "base": 25,
       "theoretical": 8,
-      "complexity": "O(n^2 + kn + k^2)",
-      "runtime_ms": 3.5315,
-      "runtime_points": 5.96,
-      "points": 38.96,
+      "complexity": "O(N + kn + k^2)",
+      "runtime_ms": 2.9359,
+      "runtime_points": 6.5,
+      "points": 39.5,
       "rank": 2
     },
     {
@@ -35,10 +35,10 @@
       "p2": true,
       "base": 25,
       "theoretical": 8,
-      "complexity": "O(n^2 + k^2)",
-      "runtime_ms": 5.1198,
-      "runtime_points": 4.11,
-      "points": 37.11,
+      "complexity": "O(N + k^2)",
+      "runtime_ms": 4.863,
+      "runtime_points": 3.92,
+      "points": 36.92,
       "rank": 3
     }
   ],

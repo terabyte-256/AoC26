@@ -4,47 +4,36 @@ Scored after the 23:59 Pacific deadline. Runtime is measured execution time, not
 
 | Rank | Player | File | P1 | P2 | Est. complexity | Runtime (ms) | Points |
 |---:|---|---|:---:|:---:|---|---:|---:|
-| 1 | terabyte-256 | `squarepain.zig` | Y | Y | O(n^3), fixed-width bitsets | 2.106 | 45.00 |
-| 2 | TeamOmegaShin | `koreanricemonkeyday3.cpp` | Y | Y | O(n^2 + kn + k^2) | 3.531 | 38.96 |
-| 3 | KimiGets0FPS | `Kimi.cpp` | Y | Y | O(n^2 + k^2) | 5.120 | 37.11 |
+| 1 | terabyte-256 | `squarepain.zig` | Y | Y | O(n^3 * ceil(n/w)) | 1.907 | 44.00 |
+| 2 | TeamOmegaShin | `koreanricemonkeyday3.cpp` | Y | Y | O(N + kn + k^2) | 2.936 | 39.50 |
+| 3 | KimiGets0FPS | `Kimi.cpp` | Y | Y | O(N + k^2) | 4.863 | 36.92 |
 
 Formula for a fully correct submission: **25 completion + up to 10 theoretical + up to 10 runtime = 45 points**.
 Theoretical complexity is only an automated estimate unless marked organizer-reviewed.
 
 ## Theoretical Complexity Breakdown
 
-### Variable Definitions
-
 | Variable | Definition |
 |---|---|
-| n | Side length of the square grid |
+| n | Grid side length |
 | N | Total grid cells (N = n²) |
-| k | Number of trees (k ≤ N) |
-| w | Bitset processing word width |
+| k | Number of trees |
+| w | Bitset processing width |
 
-### Organizer-Reviewed Ratings
-
-| Submission | Time Complexity | Rating | Justification |
+| Submission | Complexity | Rating | Justification |
 |---|---|---:|---|
-| squarepain.zig | O(n³) | 10/10 | Fixed-width bitsets process entire rows simultaneously using bitwise operations and population counting. |
-| Kimi.cpp | O(N + k²) | 8/10 | Tree-pair enumeration with constant-time corner validation. Worst-case O(N²) for dense grids. |
-| koreanricemonkeyday3.cpp | O(N + kn + k²) | 8/10 | Next-tree lookups and geometric pruning reduce unnecessary checks but retain O(N²) worst-case complexity. |
+| squarepain.zig | O(n³ ceil(n/w)) | 9/10 | Packed bitsets reduce computational work, but theoretical optimality is not established. |
+| Kimi.cpp | O(N + k²) | 8/10 | Efficient tree-pair enumeration, but quadratic scaling with tree count. |
+| koreanricemonkeyday3.cpp | O(N + kn + k²) | 8/10 | Precomputed lookups and pruning improve efficiency without eliminating quadratic worst-case scaling. |
 
-### Scoring Rationale
+The Zig implementation performs O(n³) packed-row operations
+within its supported grid dimensions. For arbitrary grid sizes
+and constant machine-word width, its generalized worst-case
+complexity is O(n⁴).
 
-Both C++ implementations receive 8/10 because they efficiently
-enumerate candidate tree pairs rather than checking every possible
-square. However, when every cell contains a tree, k = N = n²,
-resulting in O(N²), or equivalently O(n⁴), worst-case complexity.
+Both C++ implementations also have O(n⁴), or O(N²),
+worst-case complexity when the grid is dense.
 
-The Zig implementation receives 10/10 because its fixed-width
-bitsets evaluate multiple positions simultaneously, requiring
-O(n³) packed-row operations within the supported grid dimensions.
-
-For arbitrary grid widths, its generalized complexity is
-O(n³ × ceil(n/w)). The 10/10 rating therefore assumes the
-fixed-width grid model.
-
-These ratings are organizer-reviewed and independent of measured
-execution time. Ratings are only awarded when both answers pass
-validation.
+The ratings are problem-specific. A 10/10 requires a
+justified optimal or best-known algorithmic approach.
+Measured execution performance is scored separately.
