@@ -34,5 +34,17 @@
   "day2/koreanricemonkeyday2.cpp": {
     "label": "O(n)",
     "points": 10
+  },
+  "day3/squarepain.zig": {
+    "label": "O(n^3), fixed-width bitsets",
+    "points": 10
+  },
+  "day3/Kimi.cpp": {
+    "label": "O(n^2 + k^2)",
+    "points": 8
+  },
+  "day3/koreanricemonkeyday3.cpp": {
+    "label": "O(n^2 + kn + k^2)",
+    "points": 8
   }
 }
