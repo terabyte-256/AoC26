@@ -18,5 +18,21 @@
   "day1/Jacob.java": {
     "label": "O(n) expected",
     "points": 10
+  },
+  "day2/Jacob.java": {
+    "label": "O(n^2)",
+    "points": 5
+  },
+  "day2/Kimi.cpp": {
+    "label": "O(n)",
+    "points": 10
+  },
+  "day2/iusevimbtw.zig": {
+    "label": "O(n)",
+    "points": 10
+  },
+  "day2/koreanricemonkeyday2.cpp": {
+    "label": "O(n)",
+    "points": 10
   }
 }
