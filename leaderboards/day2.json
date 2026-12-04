@@ -1,0 +1,51 @@
+{
+  "day": 2,
+  "year": 2026,
+  "players": [
+    {
+      "owner": "terabyte-256",
+      "file": "day2/iusevimbtw.zig",
+      "p1": true,
+      "p2": true,
+      "base": 25,
+      "theoretical": 10,
+      "complexity": "O(n)",
+      "runtime_ms": 1.4815,
+      "runtime_points": 10.0,
+      "points": 45.0,
+      "rank": 1
+    },
+    {
+      "owner": "KimiGets0FPS",
+      "file": "day2/Kimi.cpp",
+      "p1": true,
+      "p2": true,
+      "base": 25,
+      "theoretical": 10,
+      "complexity": "O(n)",
+      "runtime_ms": 2.3939,
+      "runtime_points": 6.19,
+      "points": 41.19,
+      "rank": 2
+    },
+    {
+      "owner": "Jacob Leung",
+      "file": "day2/Jacob.java",
+      "p1": true,
+      "p2": true,
+      "base": 25,
+      "theoretical": 5,
+      "complexity": "O(n^2)",
+      "runtime_ms": 58.541,
+      "runtime_points": 0.25,
+      "points": 30.25,
+      "rank": 3
+    }
+  ],
+  "not_scored": [
+    {
+      "file": "day2/koreanricemonkeyday2.cpp",
+      "status": "modified after 23:59 PT deadline"
+    }
+  ]
+}
