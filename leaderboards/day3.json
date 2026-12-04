@@ -10,7 +10,7 @@
       "base": 25,
       "theoretical": 10,
       "complexity": "O(n^3), fixed-width bitsets",
-      "runtime_ms": 1.8577,
+      "runtime_ms": 2.6092,
       "runtime_points": 10.0,
       "points": 45.0,
       "rank": 1
@@ -23,16 +23,24 @@
       "base": 25,
       "theoretical": 8,
       "complexity": "O(n^2 + kn + k^2)",
-      "runtime_ms": 2.9875,
-      "runtime_points": 6.22,
-      "points": 39.22,
+      "runtime_ms": 4.029,
+      "runtime_points": 6.48,
+      "points": 39.48,
       "rank": 2
+    },
+    {
+      "owner": "KimiGets0FPS",
+      "file": "day3/Kimi.cpp",
+      "p1": true,
+      "p2": true,
+      "base": 25,
+      "theoretical": 8,
+      "complexity": "O(n^2 + k^2)",
+      "runtime_ms": 6.091,
+      "runtime_points": 4.28,
+      "points": 37.28,
+      "rank": 3
     }
   ],
-  "not_scored": [
-    {
-      "file": "day3/Kimi.cpp",
-      "status": "Compilation failed: pp:71:28: error: invalid types 'int[int]' for array subscript\n   71 |                 if (hasTree[r3 * cols + c3] && hasTree[r4 * cols + c4]) {\n      |                            ^\n/src/Kimi.cpp:71:55: error: invalid types 'int[int]' for array subscript\n   71 |                 if (hasTree[r3 * cols + c3] && hasTree[r4 * cols + c4]) {\n      |                                     "
-    }
-  ]
+  "not_scored": []
 }
