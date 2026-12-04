@@ -10,7 +10,7 @@
       "base": 25,
       "theoretical": 10,
       "complexity": "O(n)",
-      "runtime_ms": 0.8959,
+      "runtime_ms": 1.1801,
       "runtime_points": 10.0,
       "points": 45.0,
       "rank": 1
@@ -23,9 +23,9 @@
       "base": 25,
       "theoretical": 10,
       "complexity": "O(n)",
-      "runtime_ms": 1.4207,
-      "runtime_points": 6.31,
-      "points": 41.31,
+      "runtime_ms": 1.9924,
+      "runtime_points": 5.92,
+      "points": 40.92,
       "rank": 2
     },
     {
@@ -36,9 +36,9 @@
       "base": 25,
       "theoretical": 10,
       "complexity": "O(n)",
-      "runtime_ms": 1.5009,
-      "runtime_points": 5.97,
-      "points": 40.97,
+      "runtime_ms": 2.0049,
+      "runtime_points": 5.89,
+      "points": 40.89,
       "rank": 3
     },
     {
@@ -49,9 +49,9 @@
       "base": 25,
       "theoretical": 5,
       "complexity": "O(n^2)",
-      "runtime_ms": 37.4738,
-      "runtime_points": 0.24,
-      "points": 30.24,
+      "runtime_ms": 46.4528,
+      "runtime_points": 0.25,
+      "points": 30.25,
       "rank": 4
     }
   ],
