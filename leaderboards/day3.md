@@ -4,9 +4,9 @@ Scored after the 23:59 Pacific deadline. Runtime is measured execution time, not
 
 | Rank | Player | File | P1 | P2 | Est. complexity | Runtime (ms) | Points |
 |---:|---|---|:---:|:---:|---|---:|---:|
-| 1 | terabyte-256 | `squarepain.zig` | Y | Y | O(n^3), fixed-width bitsets | 2.609 | 45.00 |
-| 2 | TeamOmegaShin | `koreanricemonkeyday3.cpp` | Y | Y | O(n^2 + kn + k^2) | 4.029 | 39.48 |
-| 3 | KimiGets0FPS | `Kimi.cpp` | Y | Y | O(n^2 + k^2) | 6.091 | 37.28 |
+| 1 | terabyte-256 | `squarepain.zig` | Y | Y | O(n^3), fixed-width bitsets | 2.106 | 45.00 |
+| 2 | TeamOmegaShin | `koreanricemonkeyday3.cpp` | Y | Y | O(n^2 + kn + k^2) | 3.531 | 38.96 |
+| 3 | KimiGets0FPS | `Kimi.cpp` | Y | Y | O(n^2 + k^2) | 5.120 | 37.11 |
 
 Formula for a fully correct submission: **25 completion + up to 10 theoretical + up to 10 runtime = 45 points**.
 Theoretical complexity is only an automated estimate unless marked organizer-reviewed.
