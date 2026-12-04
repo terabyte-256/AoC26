@@ -36,15 +36,15 @@
     "points": 10
   },
   "day3/squarepain.zig": {
-    "label": "O(n^3), fixed-width bitsets",
-    "points": 10
+    "label": "O(n^3 * ceil(n/w))",
+    "points": 9
   },
   "day3/Kimi.cpp": {
-    "label": "O(n^2 + k^2)",
+    "label": "O(N + k^2)",
     "points": 8
   },
   "day3/koreanricemonkeyday3.cpp": {
-    "label": "O(n^2 + kn + k^2)",
+    "label": "O(N + kn + k^2)",
     "points": 8
   }
 }
